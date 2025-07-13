@@ -1,5 +1,5 @@
 # Les variables globales
-Une variable est globale si elle est déclarée dans [variables_globales](../sources/combats/variables_globales.py).
+Une variable est globale si elle est déclarée dans [variables_globales](https://github.com/Lecodeurenretard/Trophee-NSI/tree/master/sources/combats/variables_globales.py).
 
 ## Alias de types
 > `color`
@@ -13,7 +13,7 @@ Une variable contenant la constante `NAN`, utilisé pour souligner que le nombre
 
 
 ## Constantes
-Les constantes sont importées directement dans [import_var](../sources/combats/import_var.py) ce qui permet de ne pas avoir à écrire `globales.` devant.
+Les constantes sont importées directement dans [import_var](https://github.com/Lecodeurenretard/Trophee-NSI/tree/master/sources/combats/import_var.py) ce qui permet de ne pas avoir à écrire `globales.` devant.
 > `LARGEUR : int` et `HAUTEUR : int`
 
 Les dimensions de l'écran en pixel.
@@ -62,7 +62,7 @@ pour vérifier si un nombre est nan, utilisez `math.isnan()`.
 
 > `MODE_DEBUG : bool`
 
-Si le mode débug est actif, pour la liste des fonctionnalités du mode allez voir le [README](../sources/combats/README.md) du répertoire [combats](../sources/combats/).  
+Si le mode débug est actif, pour la liste des fonctionnalités du mode allez voir le [README](https://github.com/Lecodeurenretard/Trophee-NSI/tree/master/sources/combats/README.md) du répertoire [combats](https://github.com/Lecodeurenretard/Trophee-NSI/tree/master/sources/combats/).  
 Toutes les variables avec le préfixe `DBG_` ne devrait pas avoir d'effet si le mode débug est inactif.
 
 
@@ -74,12 +74,12 @@ Des touches pour que l'utilisateur puisse interagir avec l'application avec les 
 
 > `CHEMIN_RACINE : str`
  
-Un chemin vers [la racine](..) du projet, change suivant d'où le projet est éxécuté.
+Un chemin vers [la racine](https://github.com/Lecodeurenretard/Trophee-NSI/tree/master/) du projet, change suivant d'où le projet est éxécuté.
 
 
 > `CHEMIN_DOSSIER_IMG`, `CHEMIN_DOSSIER_SAVE` et `CHEMIN_DOSSIER_ETC` de type `str`
 
-Les chemins vers les sous-dossiers de [data](../data/), changent en fonction de `CHEMIN_RACINE`.
+Les chemins vers les sous-dossiers de [data](https://github.com/Lecodeurenretard/Trophee-NSI/tree/master/data/), changent en fonction de `CHEMIN_RACINE`.
 
 ## Autres variables
 > `UI_autoriser_affichage_fps : bool = False`
@@ -113,7 +113,7 @@ Si le l'ecran titre doit être affiché, devrait être enlevé.
 
 > `entitees_vivantes : list[Monstre|Joueur|None]`
 
-La liste de toutes les entitées vivante, plus d'info dans le document [combats.md](combats.md#les-entitées).
+La liste de toutes les entitées vivante, plus d'info dans le document [combats.md](https://github.com/Lecodeurenretard/Trophee-NSI/wiki/Le-syst%C3%A8me-de-combat).
 
 
 > `delta : int`

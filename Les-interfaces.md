@@ -2,9 +2,9 @@
 Toutes les classes décrites dans ce fichier sont attendues d'avoir une méthode `.dessiner()` avec la surface surlaquelle dessiner en premier paramètre.
 
 ## Les curseurs
-Exemple dans [ex_curseur](../exemples/ex_curseur.py).
+Exemple d'utilisation dans [ex_curseur](https://github.com/Lecodeurenretard/Trophee-NSI/tree/master/exemples/ex_curseur.py).
 
-Un curseur, c'est une icône (pour l'instant un cercle plein) qui ne peut aller qu'à une liste limitée de positions. Les curseurs sont représentés par des instances de la classe [`Curseur`](../sources/combats/Curseur.py).
+Un curseur, c'est une icône (pour l'instant un cercle plein) qui ne peut aller qu'à une liste limitée de positions. Les curseurs sont représentés par des instances de la classe [`Curseur`](https://github.com/Lecodeurenretard/Trophee-NSI/tree/master/sources/combats/Curseur.py).
 
 Chaque objet a des colonnes et des lignes où il peut aller; on peut aussi faire en sorte qu'une position précise soit interdite.
 Par exemple, il est possible de vouloir q'un curseur aille à `(5, 10)` mais pas à `(10, 5)`; il suffit d'ajouter `Pos(10, 5)` aux coordonées interdites.  
@@ -31,7 +31,7 @@ La classe `Button` est la seule à ne pas avoir été trop modifiée pendant les
 
 La détéction de clics, laisse volontairement à un clic le pouvoir d'activer plusieurs boutons, ce qui permet de simuler un boutons avec plusieurs actions. Faites attentions au placement et à la durée de vie des boutons (quand est-ce que la variable devient innacéssible).
 
-Les fonctions appelées par les boutons sont définies dans [fonctions_boutons](../sources/combats/fonctions_boutons.py).
+Les fonctions appelées par les boutons sont définies dans [fonctions_boutons](https://github.com/Lecodeurenretard/Trophee-NSI/tree/master/sources/combats/fonctions_boutons.py).
 Contrairement au reste des classes les méthodes des boutons sont en anglais car ¯\\\_(ツ)_/¯.
 
 La classe `ButtonCursor` hérite de `Button` ce qui lui permet d'obtenir tous les membres (statiques ou non) de celle-ci. Les boutons-curseurs sont des boutons auquels un curseur est attaché. Ils sont organisés par groupes, à chaque groupe son curseur; les curseurs sont détruits quand le dernier bouton du groupe est détruit.

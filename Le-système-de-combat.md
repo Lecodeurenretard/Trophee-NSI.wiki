@@ -76,7 +76,7 @@ Dessine l'attaque avec pour clef `clef_attaque` (peut-être une attaque dans sa 
 >```
 Dessine la barre de vie à la position demandée.
 ___
-Il est aussi attendu que les entités aient une propriété `id`.
+Il est aussi attendu que les entités aient des propriétés `id` et `stats` au moins accessible en lecture.
 
 ### `Joueur`
 Les fonctions concernant la classe `Joueur` sont séparées dans 2 fichiers [Joueur.py](https://github.com/Lecodeurenretard/Trophee-NSI/tree/master/sources/combats/Joueur.py) et [fonction_combat.py](https://github.com/Lecodeurenretard/Trophee-NSI/tree/master/sources/combats/fonction_combat.py), celles étant dans le second fichiers le sont car elles s'appuient sur la fonction `rafraichir_ecran()` qui à besoin de beaucoup d'autres choses pour fonctionner.

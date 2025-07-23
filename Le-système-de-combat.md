@@ -1,10 +1,10 @@
 # Comment marche le système de combat
 
 Le jeu utilise la POO pour fonctionner, les classes principales sont:
-+ [`Stat`](https://github.com/Lecodeurenretard/Trophee-NSI/tree/master/sources/combats/Stat.py): Représente les statistiques d'une entitée.
-+ [`Attaque`](https://github.com/Lecodeurenretard/Trophee-NSI/tree/master/sources/combats/Attaque.py): Toute action qui puisse influer sur cette ou une autre entitée.
-+ [`Monstre`](https://github.com/Lecodeurenretard/Trophee-NSI/tree/master/sources/combats/Monstre.py): 1er type d'entitée, tout ennemi au joueur.
-+ [`Joueur`](https://github.com/Lecodeurenretard/Trophee-NSI/tree/master/sources/combats/Joueur.py): 2nd type d'entitée, le personnage que contôle le joueur.
++ [`Stat`](https://github.com/Lecodeurenretard/Trophee-NSI/tree/master/sources/combats/Stat.py): Représente les statistiques d'une entité.
++ [`Attaque`](https://github.com/Lecodeurenretard/Trophee-NSI/tree/master/sources/combats/Attaque.py): Toute action qui puisse influer sur cette ou une autre entité.
++ [`Monstre`](https://github.com/Lecodeurenretard/Trophee-NSI/tree/master/sources/combats/Monstre.py): 1er type d'entité, tout ennemi au joueur.
++ [`Joueur`](https://github.com/Lecodeurenretard/Trophee-NSI/tree/master/sources/combats/Joueur.py): 2nd type d'entité, le personnage que contrôle le joueur.
 
 ## Détail fichier par fichier
 + [Attaque.py](https://github.com/Lecodeurenretard/Trophee-NSI/tree/master/sources/combats/Attaque.py) contient (explications dans la [section correspondante](#les-attaques)):
@@ -43,23 +43,23 @@ Le jeu utilise la POO pour fonctionner, les classes principales sont:
 	- Les alias de types
 	- Tous les imports externes (sauf les imports du module `enum`).
 
-## Les entitées
-Une entitée est un personnage indépendant en stats, attaques, ... pouvant intervenir pendant les combat.  
-Toutes les entitées sont enregistrées dans la liste globale `entitees_vivantes[]` (leurs IDs étant leurs index dans celle-ci).
+## Les entités
+Une entité est un personnage indépendant en stats, attaques, … pouvant intervenir pendant les combat.  
+Toutes les entités sont enregistrées dans la liste globale `entites_vivantes[]` (leurs IDs étant leurs index dans celle-ci).
 
-Les entitées ont un comportement personnalisé pour l'opérateur:
-+ `del()`: Enlève l'entitée de `entitees_vivantes[]`. <!--Pas vraiment un opérateur mais restons simple.-->
+Les entités ont un comportement personnalisé pour l'opérateur:
++ `del()`: Enlève l'entité de `entites_vivantes[]`. <!--Pas vraiment un opérateur mais restons simple.-->
 
-Chaque entitée est attendue d'avoir des méthodes avec ces signatures et respectant les descriptions:
+Chaque entité est attendue d'avoir des méthodes avec ces signatures et respectant les descriptions:
 >```Python
 > def attaquer(self, id_cible : int, attaque : Attaque) -> bool
 >```
-Attaque l'entitée avec l'ID `id_cible` avec `attaque`, renvoie `True` si l'attaque est un coup critique.
+Attaque l'entité avec l'ID `id_cible` avec `attaque`, renvoie `True` si l'attaque est un coup critique.
 
 >```Python
 > def subir_attaque(self, attaque : Attaque, stats_attaquant : Stat) -> bool
 >```
-Applique les effets de `attaque` sur l'entitée courante, renvoie si l'entitée est morte.
+Applique les effets de `attaque` sur l'entité courante, renvoie si l'entité est morte.
 
 > ```Python
 > def dessiner(self, surface : pygame.Surface, pos_x : int, pos_y : int) -> None
@@ -75,16 +75,18 @@ Dessine l'attaque avec pour clef `clef_attaque` (peut-être une attaque dans sa 
 > def dessiner_barre_de_vie(self, surface : pygame.Surface, pos_x : int, pos_y : int) -> None
 >```
 Dessine la barre de vie à la position demandée.
+___
+Il est aussi attendu que les entités aient une propriété `id`.
 
 ### `Joueur`
 Les fonctions concernant la classe `Joueur` sont séparées dans 2 fichiers [Joueur.py](https://github.com/Lecodeurenretard/Trophee-NSI/tree/master/sources/combats/Joueur.py) et [fonction_combat.py](https://github.com/Lecodeurenretard/Trophee-NSI/tree/master/sources/combats/fonction_combat.py), celles étant dans le second fichiers le sont car elles s'appuient sur la fonction `rafraichir_ecran()` qui à besoin de beaucoup d'autres choses pour fonctionner.
 
 Il n'y a qu'un seul objet joueur, c'est la variable `joueur` (déclarée dans [Joueur.py](https://github.com/Lecodeurenretard/Trophee-NSI/tree/master/sources/combats/Joueur.py)).  
-Il n'y a pas besion d'appeler de fonction pour l'ajouter ou l'enlever de `entitees_vivantes[]` car le constructeur et le destructeur (`__init__()` et `__del__()`) s'en chargent automatiquement.
+Il n'y a pas besion d'appeler de fonction pour l'ajouter ou l'enlever de `entites_vivantes[]` car le constructeur et le destructeur (`__init__()` et `__del__()`) s'en chargent automatiquement.
 
 ### `Monstre`
 Toutes les fonctions concernant les monstres sont dans [Monstre.py](https://github.com/Lecodeurenretard/Trophee-NSI/tree/master/sources/combats/Monstre.py).  
-Tous les monstres sont automatiquement ajoutés à la liste `Monstre.monstres_en_vie[]` et à `entitees_vivantes[]`.
+Tous les monstres sont automatiquement ajoutés à la liste `Monstre.monstres_en_vie[]` et à `entites_vivantes[]`.
 
 Les monstres fonctionnent par types, un type de monstre est un monstre préfait: il aura ses stats et ses attaques propres. Les types sont gérés par l'énumération `TypeMonstre` (définie dans [Monstre.py](https://github.com/Lecodeurenretard/Trophee-NSI/tree/master/sources/combats/Monstre.py)).  
 Voici les types implémentés:
@@ -95,10 +97,10 @@ Il est préférable de créer les nouveaux monstres par `Monstre.nouveau_monstre
 Il faut effacer les monstres morts nous même avec `del()`.
 
 ## Les stats
-Pour représenter les stats d'une entitées, on utilise une instance de `Stat` (classe définie dans [Stat.py](https://github.com/Lecodeurenretard/Trophee-NSI/tree/master/sources/combats/Stat.py)).
+Pour représenter les stats d'une entités, on utilise une instance de `Stat` (classe définie dans [Stat.py](https://github.com/Lecodeurenretard/Trophee-NSI/tree/master/sources/combats/Stat.py)).
 
 Pour le moment il y a sept stats:
-- `vie`: La vie restante à l'entitée détenant l'objet.
+- `vie`: La vie restante à l'entité détenant l'objet.
 - `vie_max`: La valeur maximum que la vie puisse avoir.
 - `force`: La puissance d'attaque physique.
 - `defense`: La défense pour les attaques physiques.

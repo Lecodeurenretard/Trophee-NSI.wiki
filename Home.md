@@ -1,7 +1,6 @@
-Les wikis sont les espaces contenant la documentation du projet.  
-Les guides pour [Python](https://github.com/Lecodeurenretard/Trophee-NSI/blob/master/guides/Python.md) et [Git/Github](https://github.com/Lecodeurenretard/Trophee-NSI/blob/master/guides/Git.md) sont dans le dossier [guides](https://github.com/Lecodeurenretard/Trophee-NSI/tree/master/guides) du projet.
-
+Les wikis sont pour la documentations qui n'est pas directement relié au projet. A droite se trouve le sommaire des guides, en dessous se trouve des liens vers la documentation (dans le repo). 
 ## Index
-+ [Les variables globales](https://github.com/Lecodeurenretard/Trophee-NSI/wiki/Descriptions-des-variables-globales-du-projet)
-+ [Le système de combat](https://github.com/Lecodeurenretard/Trophee-NSI/wiki/Le-syst%C3%A8me-de-combat)
-+ [Les interfaces utlisateur](https://github.com/Lecodeurenretard/Trophee-NSI/wiki/Les-interfaces)
++ [Une description fichier par fichier](https://github.com/Lecodeurenretard/Trophee-NSI/blob/master/doc/files.md)
++ [Les variables globales](https://github.com/Lecodeurenretard/Trophee-NSI/blob/master/doc/global-vars.md)
++ [Le système de combat](https://github.com/Lecodeurenretard/Trophee-NSI/blob/master/doc/fight-system.md)
++ [Les interfaces utlisateur](https://github.com/Lecodeurenretard/Trophee-NSI/blob/master/doc/GUI)

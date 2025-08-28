@@ -847,3 +847,5 @@ Les méthodes les plus utilisées (disponibles sur les trois types précédents)
 - `.get(block=True, timeout=None)`: Pop un élément de la file ou pile, les paramètres sont les mêmes que pour `.put()`.
 - `.get_nowait()`: Même chose que `.get(item, block=False)`.
 - `.empty()` et `.full()`: Vérifient que la file/pile n'est pas vide ou pleine.
+
+<!--Les générateurs (PEP: https://peps.python.org/pep-0484/#annotating-generator-functions-and-coroutines)-->

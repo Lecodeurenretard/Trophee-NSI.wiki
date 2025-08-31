@@ -12,7 +12,7 @@ Simple c'est meilleur que complexe.
 Complexe c'est meilleur que compliqué.
 Plat c'est meilleur qu'indenté (nesté en VO).
 Clairsemé c'est meilleur que dense.
-La lisibilié compte.
+La lisibilité compte.
 Les cas spéciaux ne sont pas assez spéciaux pour briser les règles.
 Les erreurs ne devrait jamais être silenciées.
 A moins que ce le soit explicitement.
@@ -28,7 +28,7 @@ Pour répondre à cette question, prenons un exemple qu était dans le code avan
 pygame.quit()
 sys.exit()
 ```
-Elles ont une fonction bien précise: quitter le programme; en oublier une ou se tromper dans l'ordre peut potentiellement causer un comportement innatendu du programme. Même en copiant et en collant, c'est un problème; imaginons que pour déboguer l'on veuille ajouter un `print()` à chaque fois que le programme se ferme, doit-on faire `Ctrl + F` pour chaque fichier et y ajouter son `print()`? Puis quand on veut l'enlever, rebelotte? non, il y a plus simple.
+Elles ont une fonction bien précise: quitter le programme; en oublier une ou se tromper dans l'ordre peut potentiellement causer un comportement inatendu du programme. Même en copiant et en collant, c'est un problème; imaginons que pour déboguer l'on veuille ajouter un `print()` à chaque fois que le programme se ferme, doit-on faire `Ctrl + F` pour chaque fichier et y ajouter son `print()`? Puis quand on veut l'enlever, rebelote? non, il y a plus simple.
 
 La solution est simplement de créer une fonction prenant ces deux lignes:
 ```Python
@@ -40,7 +40,7 @@ Maintenant quand on veut quitter le programme, on appelle `quit()`; s'il faut aj
 
 Il est même pertinent de créer des fonctions même si le code n'est pas nécessairement répété car c'est souvent plus propre que de le voir au milieu d'un autre blob de code. En fait, rien que le nom de la fonction peut faire office de commentaire vu qu'il explique le but du bout de code.
 
-### Evitez de trop indenter
+### Évitez de trop indenter
 Idéalement, le niveau de l'indentation ne devrait pas dépasser 4 en tout point du code et ce niveau de 4 devrait être occasionnel. La raison est simple: plus un script est nesté (a de `if`, `for`, etc... imbriqués les uns dans les autres), plus ce script est compliqué à lire du fait qu'il faut se souvenir de chaque condition qu'il a fallut pour y arriver.
 
 Pour dénester le code, il existe 2 technique prédominantes: la mise en fonction et l'inversion. La première est facile à comprendre: on met le code dans une fonction; la deuxième est un peut plus complexe, prenons:
@@ -56,7 +56,7 @@ def fonction():
 		return	# Retourne None
 	
 	# On est sûrs que condition est vraie
-	# car return finit l'éxécution de la fonction
+	# car return finit l'exécution de la fonction
 	fait_qql_chose()
 ```
 
@@ -117,7 +117,7 @@ for nombre in liste:
 # ]
 ```
 
-C'est, certes, plus long mais beaucoup plus compréhensible instictivement.
+C'est, certes, plus long mais beaucoup plus compréhensible instinctivement.
 
 Souvenez-vous que l'objectif est que le plus grand nombre de ligne soit au plus petit niveau d'indentation.
 
@@ -131,11 +131,11 @@ Attention, cela ne veut pas dire qu'il faut nécessairement abandonner tout comm
 Ce principe dit que toute structure (classe, fonction) doit-être vu comme une [boite noire](https://fr.wikipedia.org/wiki/Bo%C3%AEte_noire_(syst%C3%A8me)); autrement dit: quand on utilise une fonction, on se fiche de comment elle accomplit sa tâche, on n'est seulement intéressé des entrées et des sorties et rien d'autre.
 
 ### La PEP 8
-On sait tous à quoi sert la [PEP 8](https://peps.python.org/pep-0008/), c'est un assemblage de règles qui permet d'écrire du Python plus élégament, même si certaines règles sont contestables comme les [lignes de 79 caractères maximum](https://peps.python.org/pep-0008/#maximum-line-length).
+On sait tous à quoi sert la [PEP 8](https://peps.python.org/pep-0008/), c'est un assemblage de règles qui permet d'écrire du Python plus élégamment, même si certaines règles sont contestables comme les [lignes de 79 caractères maximum](https://peps.python.org/pep-0008/#maximum-line-length).
 
 Il faudrait essayer d'y adhérer le plus possible.
 
-### Autres recomandations
+### Autres recommandations
 Cette section est pour des suggestions autres.
 
 Si vous parlez assez bien anglais, allez voir [CodeAesthetics](https://www.youtube.com/@codeaesthetic), il fait des vidéos de quelques minutes sur comment organiser le code.
@@ -151,18 +151,18 @@ def calcul_duree(date_debut, date_fin):
 
 On n'a aucune idée de quoi passer en argument: des string sous forme `"dd/mm"`? des ints pour des dates [EPOCH](https://fr.wikipedia.org/wiki/Epoch)? des listes/tuples contenant des ints? et les dates doivent-elles inclure une année? On en a aucune idée sans documentation.
 
-Heureusement, il existe des langages [statiquement typés](https://developer.mozilla.org/fr/docs/Glossary/Static_typing) dans lesquels on connait les types, par exemple en C++:
+Heureusement, il existe des langages [statiquement typés](https://developer.mozilla.org/fr/docs/Glossary/Static_typing) dans lesquels on connaît les types, par exemple en C++:
 ```C++
 unsigned int calcul_duree(unsigned int[3] dateDebut, unsigned int[3] dateFin) {
 ```
 
-On sait directement que la fonction accepte des tableaux (grossièrement la même chose que les listes de Python) contenant 3 entiers positifs chacuns et retourne un entier positif.  
+On sait directement que la fonction accepte des tableaux (grossièrement la même chose que les listes de Python) contenant 3 entiers positifs chacun et retourne un entier positif.  
 On peut mimer ce comportement en Python, avec ce qu'on appelle _les annotations_:
 ```Python
 def calcul_duree(date_debut : list[int, int, int], date_fin : list[int, int, int]) -> int:
 ```
 
-Attention, j'ai bien écrit "mimer", en effet là où C++ vous lancera une erreur au visage, Python n'en a rien à faire: **les annotations sont ignorées lors de l'éxécution du programme**.
+Attention, j'ai bien écrit "mimer", en effet là où C++ vous lancera une erreur au visage, Python n'en a rien à faire: **les annotations sont ignorées lors de l’exécution du programme**.
 
 Exemple:
 ```Python
@@ -172,14 +172,14 @@ def ma_fonction(param : int) -> None:
 ma_fonction("Pas un nombre entier du tout")	# OK pour Python
 ```
 
-Pour éviter les comportements innatendus, on peut utiliser `assert` et l'opérateur `is`.
+Pour éviter les comportements inattendus, on peut utiliser `assert` et l'opérateur `is`.
 ```Python
 def ma_fonction(param : int) -> None:
 	assert(type(param) is int)
 
 ma_fonction("Pas un nombre entier du tout")		# AssertionError
 ```
-J'en profite pour rappeler que `==` compare les valeurs (`5 == 5`) et que `is` compare les locations des variables. Quand on teste pour un type ou `None`, il faut utiliser `is` (bien que dans l'écrasante majorité des cas les deux sont équivalents); si vous voulez connaitre la raison voici [une explication (relativement) longue](https://jaredgrubb.blogspot.com/2009/04/python-is-none-vs-none.html) et [une autre plus courte](https://stackoverflow.com/questions/3257919/what-is-the-difference-between-is-none-and-none).
+J'en profite pour rappeler que `==` compare les valeurs (`5 == 5`) et que `is` compare les locations des variables. Quand on teste pour un type ou `None`, il faut utiliser `is` (bien que dans l'écrasante majorité des cas les deux sont équivalents); si vous voulez connaître la raison voici [une explication (relativement) longue](https://jaredgrubb.blogspot.com/2009/04/python-is-none-vs-none.html) et [une autre plus courte](https://stackoverflow.com/questions/3257919/what-is-the-difference-between-is-none-and-none).
 
 Même si dans la [PEP 484](https://peps.python.org/pep-0484/#non-goals) les auteurs indiquent en gras qu'ils _"ne désirent pas rendre les annotations obligatoire, même par convention"_. Bien que dans les trois PEPs sur les annotations, ils ne précisent jamais pourquoi c'est le cas; je pense que c'est pour respecter la règle _"simple est meilleur que complexe"_ (si c'est le cas ça contredit "Explicite est meilleur qu'implicite").  
 Dans tous les cas, mon point de vue est celui du [standard C++](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#reason-16): _"Types are the simplest and best documentation"_ (Les types sont la meilleur documentation).
@@ -228,7 +228,7 @@ mon_dictionnaire : dict[str, int]	# une dictionnaire avec des strings pour clefs
 La [PEP 484](https://peps.python.org/pep-0484/#designing-for-inheritance) introduit d'autre syntaxes comme [les _types comments_](https://peps.python.org/pep-0484/#type-comments) (commentaires de type) et les [strings en guise d'annotation de type](https://peps.python.org/pep-0484/#forward-references), mais les deux ont un usage occasionnel. Sachez que ces méthodes existent.
 ```Python
 # Les string en annotation
-# Le type doit être dans une string litérale, sutout utilisé en POO
+# Le type doit être dans une string littérale, surtout utilisé en POO
 facebook : 'str' = "méta string"
 
 meta_str : str = 'str'
@@ -241,7 +241,7 @@ une_string : meta_str = ''	 # invalide => le type de la variable est inconnu
 # Allez voir la PEP 484 pour plus d'exemple d'utilisation
 les_coms = 23	# type: int
 
-# Empèche le vérificateur de type de lancer une erreur
+# Empêche le vérificateur de type de lancer une erreur
 mauvais_type1 : float = False	# type: ignore
 
 mauvais_type2 : int = True # type: ignore # Commentaire après le commentaire de type
@@ -251,15 +251,15 @@ bon_type = 1 # type: int # Commentaire après le commentaire de type
 ### Liste des annotations disponibles
 Je ne vais pas faire la liste exhaustive (vous en trouverez une bonne partie [ici](https://mypy.readthedocs.io/en/stable/cheat_sheet_py3.html)) mais retenez que en général, c'est le même nom que le type en anglais.
 
-- Aucune valeur (none): `None`
+- aucune valeur (none): `None`
 - booléen (boolean): `bool`
 - entier (integer): `int`
 - flottant (floating point): `float`
-- chaine de caractères (string): `str`
+- chaîne de caractères (string): `str`
 - liste (list): `list`
 - tuple (tuple): `tuple`
 
-Il n'y a presque aucune autre annotation de type en _vanilla_ Python, mais il existe la librarie `typing` qui définie plein d'autre types.
+Il n'y a presque aucune autre annotation de type en _vanilla_ Python, mais il existe la librairie `typing` qui définie plein d'autre types.
 
 
 Comme vous le savez peut-être les fonctions peuvent être stockées dans des variables, si on importe `Callable` de `collections.abc`, il est possible de d'annoter des fonctions:
@@ -279,11 +279,11 @@ function : Callable[[str], bool] = fun_to_be_a_function		# pas de parenthèse ca
 no_fun : Callable[[bool, int, float], None] = fonction_seconde
 
 multi_fun : Callable[..., None] = fonction_seconde	# Peut importe les arguments
-multi_fun = fonction_troiseme
+multi_fun = fonction_troisieme
 ```
 
 ___
-Le module `typing` donne aussi accès aux annotations `Any` et `NoReturn` qui ne représentent pas de type en particuler.  
+Le module `typing` donne aussi accès aux annotations `Any` et `NoReturn` qui ne représentent pas de type en particulier.  
 `Any` représente une union de tous les types qui existent, il ne faut **pas** l'utiliser si le type d'une variable n'est pas connu (on ne met pas d'annotation dans ce cas), il faut l'utiliser seulement quand une variable peut être (et probablement sera) de n'importe quel type.  
 `NoReturn` ne s'utilise qu'en type de retour d'une fonction et indique que soit la fonction lancera une erreur, soit la fonction fermera le programme mais ne doit **jamais** atteindre de `return` explicite ou implicite.  
 Exemple:
@@ -298,7 +298,7 @@ tous_type = max # fonction
 
 def retourne_implicitement() -> None:
 	print("Je retourne None")
-	# Retourne implicitiment None
+	# Retourne implicitement None
 
 from sys import exit
 def ne_retourne_pas(lancer : bool) -> NoReturn:
@@ -343,13 +343,13 @@ pour_les_francophones	: meilleure_str = ("Oi!",)
 ```
 
 
-Pour plus de possiblilités allez voir la [documentation de `typing`](https://docs.python.org/3/library/typing.html).  
+Pour plus de possibilités allez voir la [documentation de `typing`](https://docs.python.org/3/library/typing.html).  
 Si jamais, vous voulez des définitions plus formelles allez voir la [PEP 484](https://peps.python.org/pep-0484/).
 
 
-## 2. La programation orientée objet
+## 2. La programmation orientée objet
 La programmation orientée objet (POO ou OOP en anglais) est l'un des styles majeurs de _design_ de code avec l'impératif et le fonctionnel. Grossièrement ce style repose sur la définition de plans (les _classes_) pour construire des _objets_ qui représentent une composante du programme.  
-L'avantage de la POO c'est qu'lle nous permet de penser à notre programme comme des objets, plus ou moins tangibles; contrairement aux autres styles qui sont un emboitement d'instructions.
+L'avantage de la POO c'est qu'elle nous permet de penser à notre programme comme des objets, plus ou moins tangibles; contrairement aux autres styles qui sont un emboîtement d'instructions.
 
 ### Le fil rouge
 Disons que nous sommes dans une usines de chaises et qu'il faut coder les machines pour fabriquer des chaises. Pour cela, il nous faut définir les caractéristiques que chaque chaise a, il nous faut donc:
@@ -377,7 +377,7 @@ ma_chaise : Chaise = Chaise(4, False, (.5, .5, 1))
 A partir de la ligne 5, on définit des variables comme `self.nb_pied`, ce sont des variables qui appartiennent à l'objet. Notez que la fonction `__init__()` est **la seule** fonction à pouvoir déclarer des variables qui appartiennent à `self`.  
 A la dernière ligne, `self` est **ignoré** lors de l'appel du constructeur. C'est parce qu'il représente l'objet que l'on est en train de construire et est automatiquement assigné. C'est aussi pour cela que les variables que l'on déclare appartiennent à `self`, c'est des variables inhérentes à l'objet.
 
-A la dernière ligne, la variable `ma_chaise` est définie, elle est de type `Chaise` car on lui assigne le résulat du constructeur constructeur qui est, pour l'instant, le seul moyen d'obtenir une chaise.  
+A la dernière ligne, la variable `ma_chaise` est définie, elle est de type `Chaise` car on lui assigne le résultat du constructeur constructeur qui est, pour l'instant, le seul moyen d'obtenir une chaise.  
 En regardant les arguments du constructeur, on conclue les égalités suivantes.
 ```Python
 ma_chaise.nb_pied		== 4
@@ -385,10 +385,10 @@ ma_chaise.a_des_roues		== False
 ma_chaise.dim			== (.5, .5, 1)
 ```
 
-Pour résumer, les constructeurs sont les moyens principaux de créer des objets, définissent les variables des instances et peuvent être appelés avec le nom de la classe qu'ils contruisent.
+Pour résumer, les constructeurs sont les moyens principaux de créer des objets, définissent les variables des instances et peuvent être appelés avec le nom de la classe qu'ils construisent.
 ### Parenthèse vocabulaire
 Petit point lexique:  
-Les variables appartenants aux objets sont appelés _variables membre_ ou alors _attributs_. Dans les sphères anglophones, on peut aussi trouver _properties_ mais en francçais, c'est rare.  
+Les variables appartenant aux objets sont appelés _variables membre_ ou alors _attributs_. Dans les sphères anglophones, on peut aussi trouver _properties_ mais en français, c'est rare.  
 Les fonctions définies dans une classe sont des _fonctions membre_ ou _méthodes_.  
 Si l'on ne précise pas la nature d'un _membre_, l'on parle à la fois d'un attribut et d'une méthode.
 
@@ -431,7 +431,7 @@ Certaines méthodes ont des noms qui commencent et terminent par deux underscore
 
 ### L'encapsulation
 #### Le cas général
-L'encapsulation est un concept similaire à celui de la [boite noire](https://fr.wikipedia.org/wiki/Bo%C3%AEte_noire_(syst%C3%A8me)). Le principe est de considérer un objet comme une capsule opaque, creuse et avec des boutons dessus; à l'intérieur il y a des données (attributs) qui sont innacessibles à l'utilisateur de la classe qui ne peut qu'appuyer sur les boutons à la surface en appelant des méthodes.  
+L'encapsulation est un concept similaire à celui de la [boite noire](https://fr.wikipedia.org/wiki/Bo%C3%AEte_noire_(syst%C3%A8me)). Le principe est de considérer un objet comme une capsule opaque, creuse et avec des boutons dessus; à l'intérieur il y a des données (attributs) qui sont inaccessibles à l'utilisateur de la classe qui ne peut qu'appuyer sur les boutons à la surface en appelant des méthodes.  
 En somme, la seule façon de modifier et lire les attributs d'un objet doit être par ses méthodes. Malheureusement, en Python, il n'existe pas de moyen de s'assurer que ce soit respecté mais il y a des conventions pour montrer que faire aux développeurs, nous les verrons plus tard.
 
 Je me souviens que quand j'ai vu ce concept pour la première fois, je n'y croyais pas beaucoup non plus alors pourquoi devrait-on respecter l'encapsulation en premier lieu? La réponse que j'ai reçu, c'est qu'il ne faut pas submerger l'utilisateur de la classe de choix avec trop de façon de faire la même chose (notion qui est inscrit dans le [ZEN](#le-zen-de-python) de Python); cependant je ne suis pas convaincu par cette explication, surtout en Python où les variables ne sont pas protégées; ma réponse est qu'avec cette approche, on peut forcer l'utilisateur à utiliser la classe d'une certaine façon.  
@@ -440,7 +440,7 @@ Par exemple, il est possible pour la fabrication de chaises de ne vouloir, que d
 Avec ce design on ne peut pas directement lire une variable, il faut définir des méthodes conçues uniquement pour récupérer la valeur d'un attribut, on les appelle les fonctions _getters_. De même pour une fonction conçue uniquement pour changer la valeur d'un attribut s'appelle une fonction _setter_.
 
 Il ne nous manque plus qu'un élément crucial pour pouvoir mettre en place l'encapsulation: un moyen de dire à l'utilisateur de ne pas accéder à un membre d'une classe ou d'un objet.  
-Dans un langage de programation orienté objet standard, on trouve deux types de membres: les membres _privés_ et les membres _publics_; les premiers ne peuvent être accédés seulement par une méthode membre de la même classe, les seconds peuvent être accédés depuis n'importe où.  
+Dans un langage de programmation orienté objet standard, on trouve deux types de membres: les membres _privés_ et les membres _publics_; les premiers ne peuvent être accédés seulement par une méthode membre de la même classe, les seconds peuvent être accédés depuis n'importe où.  
 Comme je l'ai écrit plus haut, il est impossible en Python de s'assurer qu'un membre soit privé, il existe cependant une convention installée par la [PEP 8](https://peps.python.org/pep-0008/#method-names-and-instance-variables): les attributs non publics commencent par un seul underscore `_`. Comme Python n'a pas d'attribut privés à proprement parler, la [PEP 8](https://peps.python.org/pep-0008/#designing-for-inheritance) indique qu'il ne faudrait pas parler d'attribut "privés" mais "non publics".
 
 Voici une version de `Chaise` respectant l'encapsulation:
@@ -585,8 +585,8 @@ class Chaise:
 ```
 
 <!-- Je ne pense pas que se soit utile maintenant
-### La déscendance (inheritance)
-### Préférez la composition à la déscendance
+### La descendance (inheritance)
+### Préférez la composition à la descendance
 -->
 
 ### Détails sur les objets
@@ -620,7 +620,7 @@ copie_profonde.afficher()	# petit: 4, gros: [1, 2, 3, 4]
 Dans l'exemple du dessus, nous voyons qu'après les modifications faites à `objet`, `reference` les reproduits toutes, `copie` ne reproduit que celles faites aux données légère et `copie_profonde` n'en subit aucune.<!--Je doute que la transition léger/mutable soit bonne-->
 
 Pour expliquer ces comportements, penchons nous sur la mutabilité des types. Une donnée mutable (comme les `dict`, `list`) est une donnée que l'on peut modifier, une donnée immuable (comme les `int`, `tuple` et `str`) est à l'inverse une donnée constante. Attention, donnée **$\not =$** variable, une variable n'est qu'un moyen d'accéder à une donnée.  
-Ces catégories existent pour classifier les données suivant leurs poids, les types mutables pouvant être les plus lourds; le type `str` fait exception (car il est souvent utilisé et c'est facile d'oublier qu'il faut les copier, car il doit être [hashable](https://stackoverflow.com/questions/14535730/what-does-hashable-mean-in-python) (ce qui permet d'en mettre en clef de dictionnaire), ...). Voici un [exemple sur pythontutor](https://pythontutor.com/visualize.html#code=int1%20%3D%201%0Aint2%20%3D%201%0A%0Aliste1%20%3D%20%5B1,%202,%203%5D%0AlisteRef%20%3D%20liste1%20%20%20%23%20m%C3%AAme%20liste%0A%0Aliste2%20%3D%20%5B1,%202,%203%5D%20%20%23%20une%20autre%20liste%20s%C3%A9par%C3%A9e%0A%0Aliste1.append%284%29%0A%23%20listeRef%3A%20%5B1,%202,%203,%204%5D%3B%20liste2%20%3D%20%5B1,%202,%203%5D%0A%0Aclass%20MonType%3A%0A%20%20%20%20def%20__init__%28self%29%3A%0A%20%20%20%20%20%20%20%20self.immutable%20%3D%20'a'%0A%20%20%20%20%20%20%20%20self.mutable%20%3D%20%5B'a'%5D%0A%23%20Les%20objets%20sont%20par%20d%C3%A9fauts%20mutables,%20%0A%23%20ils%20ont%20donc%20le%20m%C3%AAme%20comportement%20qu'avec%20les%20listes%0Ama_premiere_variable%20%3D%20MonType%28%29%0Ama_reference%20%3D%20ma_premiere_variable%0A%0Ama_seconde_variable%20%3D%20MonType%28%29%0A%0Ama_reference.immutable%20%2B%3D%20%22b%22%0A%23%20ma_premiere_variable.immutable%20est%20chang%C3%A9%20car%20les%20deux%20variables%0A%23%20pointent%20vers%20le%20m%C3%AAme%20objet&cumulative=false&heapPrimitives=nevernest&mode=edit&origin=opt-frontend.js&py=311&rawInputLstJSON=%5B%5D&textReferences=false). <!--Le permalink c'est juste le code url friendly.-->
+Ces catégories existent pour classifier les données suivant leurs poids, les types mutables pouvant être les plus lourds; le type `str` fait exception (car il est souvent utilisé et c'est facile d'oublier qu'il faut les copier, car il doit être [hashable](https://stackoverflow.com/questions/14535730/what-does-hashable-mean-in-python) (ce qui permet d'en mettre en clef de dictionnaire), ...). Voici un [exemple sur pythontutor](https://pythontutor.com/visualize.html#code=int1%20%3D%201%0Aint2%20%3D%201%0A%0Aliste1%20%3D%20%5B1,%202,%203%5D%0AlisteRef%20%3D%20liste1%20%20%20%23%20m%C3%AAme%20liste%0A%0Aliste2%20%3D%20%5B1,%202,%203%5D%20%20%23%20une%20autre%20liste%20s%C3%A9par%C3%A9e%0A%0Aliste1.append%284%29%0A%23%20listeRef%3A%20%5B1,%202,%203,%204%5D%3B%20liste2%20%3D%20%5B1,%202,%203%5D%0A%0Aclass%20MonType%3A%0A%20%20%20%20def%20__init__%28self%29%3A%0A%20%20%20%20%20%20%20%20self.immutable%20%3D%20'a'%0A%20%20%20%20%20%20%20%20self.mutable%20%3D%20%5B'a'%5D%0A%23%20Les%20objets%20sont%20par%20d%C3%A9fauts%20mutables,%20%0A%23%20ils%20ont%20donc%20le%20m%C3%AAme%20comportement%20qu'avec%20les%20listes%0Ama_premiere_variable%20%3D%20MonType%28%29%0Ama_reference%20%3D%20ma_premiere_variable%0A%0Ama_seconde_variable%20%3D%20MonType%28%29%0A%0Ama_reference.immutable%20%2B%3D%20%22b%22%0A%23%20ma_premiere_variable.immutable%20est%20chang%C3%A9%20car%20les%20deux%20variables%0A%23%20pointent%20vers%20le%20m%C3%AAme%20objet&cumulative=false&heapPrimitives=nevernest&mode=edit&origin=opt-frontend.js&py=311&rawInputLstJSON=%5B%5D&textReferences=false). <!--Le permalink c'est juste le code url-friendly.-->
 
 Dans certains cas, on peut vouloir customiser la copie d'un objet (car par défaut trop lente, car ça casse le code, ..), il alors faut créer une méthode `__copy__()` ou `__deepcopy__()`.
 
@@ -640,7 +640,7 @@ class UneClasse:
 		# Mes tests n'ont rien donnés et la doc ne dit que
 		# c'est un dictionnaire et rien de plus
 
-		# cette ligne évite qu'e la fonction ne coipe un objet déjà copié
+		# cette ligne évite qu'e la fonction ne copie un objet déjà copié
 		if memo.get(id(copy)) is not None:	# je recopie stackOverflow
 			return None
 		
@@ -653,8 +653,8 @@ class UneClasse:
 objet = UneClasse(3, [4])
 objet_ref = objet
 
-objet.un = "réference"
-print(objet_ref.un)	#-> réference
+objet.un = "référence"
+print(objet_ref.un)	#-> référence
 
 
 objet_copie = copy(objet)
@@ -705,13 +705,13 @@ else:
 	print(f"Il à fait {temps_hier.name} hier alors qu'aujourd'hui il a fait {temps_aujourdhui.name}.")
 ```
 
-On peut aussi utiliser la fonction `auto()` du même module pour ne pas se préoccupper des valeurs de chaque cas.
+On peut aussi utiliser la fonction `auto()` du même module pour ne pas se préoccuper des valeurs de chaque cas.
 
 Il existe deux sous classes de `Enum` définie dans le même module: [`StrEnum`](https://docs.python.org/3/library/enum.html#enum.StrEnum) et [`IntEnum`](https://docs.python.org/3/library/enum.html#enum.IntEnum) qui ne peuvent contenir que des membres de types `str` et `int`.
 
 ## 4. Autres concepts non spécifiques à Python
-### Les bitmasks
-Un bitmask c'est comme une liste de booléens qui décrivent chacuns des états indépendants les uns des autres, par exemple les livres peuvent à la fois être grands et contenir la couleur jaune mais le livre peut aussi être petit et quand même contenir la couleur jaune.  
+### Les bit mask
+Un bit mask c'est comme une liste de booléens qui décrivent chacun des états indépendants les uns des autres, par exemple les livres peuvent à la fois être grands et contenir la couleur jaune mais le livre peut aussi être petit et quand même contenir la couleur jaune.  
 En Python on traduis cette situation avec un type dérivé de `Flag`:
 ```Python
 from enum import Flag, auto
@@ -730,11 +730,11 @@ un_autre_livre = EtatLivre.JAUNE	# l'opposé
 # on ne peut pas accéder aux éléments avec les crochets []
 ```
 
-Quand on manipule un bitmask, on le fait avec des opérateurs dits _["bitwise"](https://fr.wikipedia.org/wiki/Op%C3%A9ration_bit_%C3%A0_bit)_:
+Quand on manipule un bit mask, on le fait avec des opérateurs dits _["bitwise"](https://fr.wikipedia.org/wiki/Op%C3%A9ration_bit_%C3%A0_bit)_:
 
-- `|` (OR/OU): Associe les booléens de manière à ce que tous les `True` présents dans les deux bitmasks soient présents dans le résultat.
+- `|` (OR/OU): Associe les booléens de manière à ce que tous les `True` présents dans les deux bit mask soient présents dans le résultat.
 - `&` (AND/ET): Associe les booléens de manière à ce qu'il ne reste que les `True` présents dans les deux opérandes à la fois.
-- `~` (NOT/NON): Inverse tous les booléens du bitmask.
+- `~` (NOT/NON): Inverse tous les booléens du bit mask.
 - `^` (XOR): Teste si chaque booléen est différent de celui de l'autre opérande.
 
 ex:
@@ -763,7 +763,7 @@ soit_grand_soit_jaune = EtatLivre.JAUNE ^ seulement_grand
 # soit_grand_soit_jaune = [False != True, False != False] -> [True, False]
 ```
 
-Dans la pratique, on utilise l'opérateur `|` pour ajouter des bitmasks ensemble, l'opérateur `&` pour filtrer des valeurs.  
+Dans la pratique, on utilise l'opérateur `|` pour ajouter des bit masks ensemble, l'opérateur `&` pour filtrer des valeurs.  
 Voici la syntaxe pour vérifier si un masque en contient un autre vérification:
 ```Python
 # ...
@@ -805,9 +805,9 @@ if masque in grand_et_jaune:		# Vrai
 La documentation de [`Flag`](https://docs.python.org/3/library/enum.html#enum.Flag)
 _____
 
-Pour notre petit projet, il n'est pas très utile d'en connaitre plus mais savoir comment les choses fonctionnent est toujours interressant.  
-Si on cherche à revenir aux bases du concept, un bitmask n'est rien d'autres qu'un cas particulier d'`int` <!--On pourrait répondre que tous les autres types auusi mais c'est hors sujet-->. Alors pourquoi et comment, le "pourquoi" est simple: dans les premières versions de C (et dans les autres languages de l'époques) il n'y avait qu'un seul type: les `int` et le "type" était déterminé par la façon dont les valeurs étaient utilisées; et c'est resté de cette façon dans la majorité des languages modernes car il n'existe pas de raisons de changer.  
-Le "comment" est aussi simple une fois intégré. Vous savez que les ordinateurs représentent les nombres en binaires avec chaque chiffre représenté par un bit, les bitmasks vont juste associer arbitrairement chaque bit avec une signification.
+Pour notre petit projet, il n'est pas très utile d'en connaître plus mais savoir comment les choses fonctionnent est toujours intéressant.  
+Si on cherche à revenir aux bases du concept, un bit mask n'est rien d'autres qu'un cas particulier d'`int` <!--On pourrait répondre que tous les autres types aussi mais c'est hors sujet-->. Alors pourquoi et comment, le "pourquoi" est simple: dans les premières versions de C (et dans les autres languages de l’époque) il n'y avait qu'un seul type: les `int` et le "type" était déterminé par la façon dont les valeurs étaient utilisées; et c'est resté de cette façon dans la majorité des languages modernes car il n'existe pas de raisons de changer.  
+Le "comment" est aussi simple une fois intégré. Vous savez que les ordinateurs représentent les nombres en binaires avec chaque chiffre représenté par un bit, les bit masks vont juste associer arbitrairement chaque bit avec une signification.
 
 Voici une représentation plus rudimentaire de la classe d'avant:
 ```Python
@@ -837,7 +837,7 @@ Ajouter un élément à une file/pile est un _push_, enlever un élément est un
 <img width="1500" height="570" alt="diagram stack-queue" src="https://github.com/user-attachments/assets/1b5c278c-2c6b-49be-88ed-61ef42224682" />
 
 En Python, Il existe 2 types (+ `SimpleQueue`) de files et 1 type de pile, elles sont dans le module `queue` ([documentation](https://docs.python.org/3/library/queue.html)):
-+ `Queue`: Une file comme décrite précédement.
++ `Queue`: Une file comme décrite précédemment.
 + `PriorityQueue`: Une file qui trie ses éléments, les plus petits (déterminés avec les opérateurs `<` et  `>`) sont les premiers à sortir.
 + `LifoQueue`: Une pile.
 
@@ -848,4 +848,102 @@ Les méthodes les plus utilisées (disponibles sur les trois types précédents)
 - `.get_nowait()`: Même chose que `.get(item, block=False)`.
 - `.empty()` et `.full()`: Vérifient que la file/pile n'est pas vide ou pleine.
 
-<!--Les générateurs (PEP: https://peps.python.org/pep-0484/#annotating-generator-functions-and-coroutines)-->
+### Les Générateurs
+Les générateurs sont des fonctions qui peuvent s'arrêter et reprendre leurs exécutions là où elle s'étaient arrêté (exemple sur [PythonTutor](https://pythontutor.com/render.html#code=def%20creer_compteur%28%29%3A%0A%20%20%20%20for%20i%20in%20range%285%29%3A%0A%20%20%20%20%20%20%20%20yield%20i%20%23%20stoppe%20le%20g%C3%A9n%C3%A9rateur%0A%0Acompteur%20%3D%20creer_compteur%28%29%20%23%20Cr%C3%A9e%20le%20compteur%0A%0Aprint%28%22apprenons%20%C3%A0%20compter%3A%22%29%0Aprint%28%22Commen%C3%A7ons%20par%22,%20next%28compteur%29,%20%22.%20Qu'y%20a-t-il%20ensuite%3F%22%29%0A%0Aprint%28next%28compteur%29%29%0Aprint%28%22Tr%C3%A8s%20bien,%20continuez...%22%29%0A%0Aprint%28next%28compteur%29%29%0A%0Ale_nombre_3%20%3D%20next%28compteur%29%0A%0Aprint%28next%28compteur%29%29%0A%0Aprint%28%22Vous%20avez%20oubli%C3%A9%22,%20le_nombre_3,%20%22!%22%29&cumulative=false&curInstr=0&heapPrimitives=nevernest&mode=display&origin=opt-frontend.js&py=311&rawInputLstJSON=%5B%5D&textReferences=false)).
+
+Pour créer un générateur, nous devons d'abord créer une fonction qui sera une sorte de calque pour le générateur. Pour indiquer que la fonction renvoie un générateur, il faut y placer au moins un `yield`. Pour obtenir un objet, il ne reste plus qu'a exécuter la fonction.  
+Pour pauser un générateur, on utilise le mot `yield`, il agit comme `return` et si une valeur est mise derrière, elle sera renvoyée par `next()`.
+
+On peut itérer à travers les générateurs comme on ferait avec une liste:
+```Python
+def creer_alphabet():
+    yield 'a'
+    yield 'b'
+    yield 'c'
+    yield 'd'
+alphabet1 = creer_alphabet()
+alphabet2 = creer_alphabet()
+
+for lettre in alphabet1:
+    print(lettre)
+
+# équivalent à
+print(next(alphabet2))
+print(next(alphabet2))
+print(next(alphabet2))
+print(next(alphabet2))
+```
+
+Vu que la fonction créée n'est qu'un calque, les paramètres passés vont influencer la fonction:
+```Python
+def creer_compteur(debut, fin):
+    for i in range(debut, fin):
+        yield i
+
+compteur_1_10  = creer_compteur(1, 10)
+compteur_2_512 = creer_compteur(2, 129) # range exclue la fin
+
+for nombre in compteur_1_10:
+    print(nombre)
+
+print("")    # Une ligne d'espacement
+for nombre in compteur_2_128:
+    print(nombre)
+```
+
+> et si `return` est utilisé dans la fonction?
+Dans ce cas, le générateur élèvera une exception `StopIteration`. Il ne semble pourtant [qu'aucun moyen simple pour récupérer la valeur du `return` existe](https://stackoverflow.com/questions/34073370/best-way-to-receive-the-return-value-from-a-python-generator) (au minimum il faut attraper l'exception).
+
+
+Les générateurs possèdent trois méthodes:
++ `.send()`: détaillé après.
++ `.throw()`: Lance une exception depuis le dernier `yield`.
++ `.close()`: Ferme le générateur en élevant une exception [`GeneratorExit`](https://docs.python.org/3.11/library/exceptions.html#GeneratorExit) depuis le dernier `yield`. Après méthode indique que le générateur ne peut plus être utilisé.
+
+Une particularité des générateurs, c'est que l'on peut leur envoyer des données avec `.send()`. En effet, les instructions `yield` renvoient la valeur en argument de `.send()`:
+```Python
+def creer_liste_de_souhait(liste):
+    for jeu in liste:
+        nouveau_jeu = (yield jeu)
+        if nouveau_jeu is not None:
+            liste.append(nouveau_jeu)
+
+liste_de_souhait = creer_liste_de_souhait(["Mario", "FNF", "Pikmin"])
+
+print(next(liste_de_souhait))
+
+print(liste_de_souhait.send("Pokemon"), "\t(On envoie Pokemon)")
+print(liste_de_souhait.send("ULTRAKILL"), "\t(On envoie ULTRAKILL)")
+for jeu in liste_de_souhait:
+    print(jeu)
+``` 
+
+Pour savoir quand et quoi envoyer aux générateurs, on utilise les annotations; la [PEP 484](https://peps.python.org/pep-0484/#annotating-generator-functions-and-coroutines) la décrit:
+> "Le type de retour des [fonctions créant les générateurs] peut être annoté avec le type générique `Generator[type_yield, type_envoi, type_retour]` apporté par le module typing.py"
+
+Voici un exemple complet de la liste de souhait:
+```Python
+from typing import Generator
+
+def creer_liste_de_souhait(liste : list[str]) -> Generator[str, str, None]:
+    for jeu in liste:
+        nouveau_jeu : str|None
+        try:
+            nouveau_jeu = (yield jeu)
+        
+            if nouveau_jeu is not None:
+                liste.append(nouveau_jeu)
+        except GeneratorExit:
+            break
+            
+
+liste_de_souhait = creer_liste_de_souhait(["Mario", "FNF", "Pikmin"])
+
+print(next(liste_de_souhait))
+
+print(liste_de_souhait.send("Pokemon"), "\t(On envoie Pokemon)")
+print(liste_de_souhait.send("ULTRAKILL"), "\t(On envoie ULTRAKILL)")
+liste_de_souhait.close()
+
+liste_de_souhait.send("Minecraft")        # élève StopIteration
+```

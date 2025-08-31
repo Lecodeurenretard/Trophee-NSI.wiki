@@ -1,11 +1,11 @@
 # Quelques concepts sur Python
-On a évidemment pas et on ne va pas tout apprendre sur Python en NSI. Du coup voici des explications pour se mettre au même niveau.
+On a évidemment pas et on ne va pas tout apprendre sur Python en NSI. Du coup voici des explications pour expliquer les concepts et principes que j'utilise dans le projet.
 
 ## 0. Les bonnes pratiques
-Il est facile de créer un code qui fait ce qu'on veut mais il est un peu plus compliqué d'écrire un code compréhensible facilement. Heureusement, des développeurs bien plus expérimenté que nous se sont penchés sur la question et nous ont apporté des conseils pour rendre le code plus lisible et instinctif. J'insiste sur le fait que ce sont des **conseils** et peuvent ce révéler dans certains cas plus contre-productifs qu'autre chose, c'est donc au développeur de réfléchir si il est pertinent d'écrire de cette façon.
+Il est facile de créer un code qui fait ce qu'on veut mais il est un peu plus compliqué d'écrire un code compréhensible facilement. Heureusement, des développeurs bien plus expérimenté que nous se sont penchés sur la question et nous ont apporté des conseils pour rendre le code plus lisible et instinctif. J'insiste sur le fait que ce sont des **conseils** et peuvent ce révéler dans certains cas plus contre-productifs qu'autre chose, c'est donc au développeur de réfléchir si il est pertinent d'écrire de cette façon pour une situation donnée.
 
 ### Le ZEN de Python
-La [PEP 20](https://peps.python.org/pep-0020/) nous indique que Tim Peters (qui à beaucoup contribué au langage) à énoncé 20 directives qu'il faudrait suivre pour le design du langage Python, en voici la traduction des principales:
+La [PEP 20](https://peps.python.org/pep-0020/) nous raconte que Tim Peters (qui à beaucoup contribué Python) à énoncé 20 directives qu'il faudrait suivre pour le design du langage Python, en voici la traduction des principales:
 ```
 Explicite c'est meilleur qu'implicite.
 Simple c'est meilleur que complexe.
@@ -14,16 +14,14 @@ Plat c'est meilleur qu'indenté (nesté en VO).
 Clairsemé c'est meilleur que dense.
 La lisibilité compte.
 Les cas spéciaux ne sont pas assez spéciaux pour briser les règles.
-Les erreurs ne devrait jamais être silenciées.
+Les erreurs ne devraient jamais passer inaperçues.
 A moins que ce le soit explicitement.
 Maintenant c'est mieux que jamais.
 ```
 
-Je vous laisse vous en inspirer.
-
 ### Le principe DRY
 Le principe _D.R.Y._ est simple: _Don't Repeat Yourself_ (ne te répète pas). Dans un code parfais, il ne devrait pas avoir deux lignes qui se ressemblent, tout doit être regroupé. Pourquoi?  
-Pour répondre à cette question, prenons un exemple qu était dans le code avant refactorisation:
+Pour répondre à cette question, prenons un exemple qui était dans le code avant refactorisation:
 ```Python
 pygame.quit()
 sys.exit()
@@ -41,9 +39,9 @@ Maintenant quand on veut quitter le programme, on appelle `quit()`; s'il faut aj
 Il est même pertinent de créer des fonctions même si le code n'est pas nécessairement répété car c'est souvent plus propre que de le voir au milieu d'un autre blob de code. En fait, rien que le nom de la fonction peut faire office de commentaire vu qu'il explique le but du bout de code.
 
 ### Évitez de trop indenter
-Idéalement, le niveau de l'indentation ne devrait pas dépasser 4 en tout point du code et ce niveau de 4 devrait être occasionnel. La raison est simple: plus un script est nesté (a de `if`, `for`, etc... imbriqués les uns dans les autres), plus ce script est compliqué à lire du fait qu'il faut se souvenir de chaque condition qu'il a fallut pour y arriver.
+Dans le meilleur des projets, le niveau de l'indentation ne devrait pas dépasser 4 en tout point du code et ce niveau de 4 devrait être occasionnel. La raison est simple: plus des blocs sont nestés (ont de `if`, `for`, etc... imbriqués les uns dans les autres), plus ces blocs sont compliqués à lire par la simple raison qu'il faut se souvenir de chaque condition qu'il a fallu pour y arriver en plus de comprendre leurs buts.
 
-Pour dénester le code, il existe 2 technique prédominantes: la mise en fonction et l'inversion. La première est facile à comprendre: on met le code dans une fonction; la deuxième est un peut plus complexe, prenons:
+Pour dénester le code, il existe 2 technique prédominantes: l'extraction et l'inversion. La première consiste juste à déplacer le code dans une fonction; la deuxième est un peu plus complexe, prenons:
 ```Python
 def fonction():
 	if condition:
@@ -66,6 +64,7 @@ for nombre in (1, 2, 3, 4):
 	if nombre == 1:
 		le_un()
 ```
+devient
 ```Python
 for nombre in (1, 2, 3, 4):
 	if nombre != 1:
@@ -122,13 +121,11 @@ C'est, certes, plus long mais beaucoup plus compréhensible instinctivement.
 Souvenez-vous que l'objectif est que le plus grand nombre de ligne soit au plus petit niveau d'indentation.
 
 ### Les commentaires peuvent mentir
-Certains développeurs avancent qu'il ne faudrait jamais utiliser de commentaire (à quelques exceptions près). Bien que je ne soit pas d'accord, j'approuve leur argument principal: **il est facile d'oublier de modifier un commentaire** lors d'une modification du code, ce qui provoque un décalage entre le commentaire et le code, ce qui n'est jamais bon.
+Certains développeurs avancent qu'il ne faudrait jamais utiliser de commentaire (à quelques exceptions près). Bien que je ne soit pas d'accord, j'approuve leur argument principal: **il est facile d'oublier de modifier un commentaire** lors d'une modification du code, ce qui provoque un décalage entre le commentaire et le code, ce qui mène à un une section pas comprise ou pire mal comprise.
 
 Il n'existe pas vraiment de solution à ce problème mais on peut réfléchir au but des commentaires en premier lieu: un commentaire ne devrait pas expliquer _ce que fait_ le code, mais **pourquoi** le code est ainsi pour pas que les autres développeurs ou vous du futur fassent une erreur en le modifiant.  
-Attention, cela ne veut pas dire qu'il faut nécessairement abandonner tout commentaire expliquant le code, il faut juste les limiter car les codeurs savent lire du Python.
+Attention, cela ne veut pas dire qu'il faut nécessairement abandonner tout commentaire expliquant le code, il faut juste les limiter car les codeurs savent lire du Python.  
 
-### Le principe de la boite noire
-Ce principe dit que toute structure (classe, fonction) doit-être vu comme une [boite noire](https://fr.wikipedia.org/wiki/Bo%C3%AEte_noire_(syst%C3%A8me)); autrement dit: quand on utilise une fonction, on se fiche de comment elle accomplit sa tâche, on n'est seulement intéressé des entrées et des sorties et rien d'autre.
 
 ### La PEP 8
 On sait tous à quoi sert la [PEP 8](https://peps.python.org/pep-0008/), c'est un assemblage de règles qui permet d'écrire du Python plus élégamment, même si certaines règles sont contestables comme les [lignes de 79 caractères maximum](https://peps.python.org/pep-0008/#maximum-line-length).
@@ -142,7 +139,7 @@ Si vous parlez assez bien anglais, allez voir [CodeAesthetics](https://www.youtu
 
 ## 1. Les annotations
 ### Pourquoi utiliser les annotations ?
-Python est ce qu'on appelle un langage [typé dynamiquement](https://fr.wikipedia.org/wiki/Typage_dynamique), c'est-à-dire que le type des variables est deviné par l'interpréteur (la chose qui éxécute le code) Python au moment où une valeur y est assigné; des fois, ça peut être utile mais la plupart du temps c'est plus énervant qu'autre chose.
+Python est ce qu'on appelle un langage [typé dynamiquement](https://fr.wikipedia.org/wiki/Typage_dynamique), c'est-à-dire que le type des variables est deviné par l'interpréteur (la chose qui exécute le code) Python au moment où une valeur y est assigné; des fois, ça peut être utile mais la plupart du temps c'est plus énervant qu'autre chose.
 
 Prenons cette signature de fonction:
 ```Python

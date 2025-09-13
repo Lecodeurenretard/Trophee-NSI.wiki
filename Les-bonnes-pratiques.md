@@ -23,7 +23,7 @@ for i in range(10):
 ```
 
 ## Les types
-2. On indique au maximum le type des variables, "les types sont la plus simple et la meilleur documentation" comme disaient les [guidelines C++](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#i4-make-interfaces-precisely-and-strongly-typed).
+2. On indique au maximum le type des variables, "les types sont [la forme] la plus simple ainsi que la meilleure documentation " comme disaient les [guidelines C++](https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#i4-make-interfaces-precisely-and-strongly-typed).
 4. On indique le maximum sauf pour les méthodes magiques et self. Les types de retour des méthodes magiques (`.__init__()`, `.__del__()`, `.__copy__()`, etc...) et le type de self ne sont pas indiqués car ils sont évidents et nous n'avons jamais à les appeler par nous même ce qui évite les erreurs de types.
 3. Les types doivent être le plus descriptifs possible, quitte à créer des alias. Quand les annotations sont utilisées, elles sont aussi importantes que les noms des variables.
 

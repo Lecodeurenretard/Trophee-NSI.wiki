@@ -845,7 +845,7 @@ Les méthodes les plus utilisées (disponibles sur les trois types précédents)
 - `.get_nowait()`: Même chose que `.get(item, block=False)`.
 - `.empty()` et `.full()`: Vérifient que la file/pile n'est pas vide ou pleine.
 
-### Les Générateurs
+## Les Générateurs
 Les générateurs sont des fonctions qui peuvent s'arrêter et reprendre leurs exécutions là où elle s'étaient arrêté (exemple sur [PythonTutor](https://pythontutor.com/render.html#code=def%20creer_compteur%28%29%3A%0A%20%20%20%20for%20i%20in%20range%285%29%3A%0A%20%20%20%20%20%20%20%20yield%20i%20%23%20stoppe%20le%20g%C3%A9n%C3%A9rateur%0A%0Acompteur%20%3D%20creer_compteur%28%29%20%23%20Cr%C3%A9e%20le%20compteur%0A%0Aprint%28%22apprenons%20%C3%A0%20compter%3A%22%29%0Aprint%28%22Commen%C3%A7ons%20par%22,%20next%28compteur%29,%20%22.%20Qu'y%20a-t-il%20ensuite%3F%22%29%0A%0Aprint%28next%28compteur%29%29%0Aprint%28%22Tr%C3%A8s%20bien,%20continuez...%22%29%0A%0Aprint%28next%28compteur%29%29%0A%0Ale_nombre_3%20%3D%20next%28compteur%29%0A%0Aprint%28next%28compteur%29%29%0A%0Aprint%28%22Vous%20avez%20oubli%C3%A9%22,%20le_nombre_3,%20%22!%22%29&cumulative=false&curInstr=0&heapPrimitives=nevernest&mode=display&origin=opt-frontend.js&py=311&rawInputLstJSON=%5B%5D&textReferences=false)).
 
 Pour créer un générateur, nous devons d'abord créer une fonction qui sera une sorte de calque pour le générateur. Pour indiquer que la fonction renvoie un générateur, il faut y placer au moins un `yield`. Pour obtenir un objet, il ne reste plus qu'a exécuter la fonction.  
